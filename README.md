@@ -7,7 +7,7 @@ Android-এর জন্য floating auto-clicker, যা আপনার নি
 
 ## APK ডাউনলোড
 
-**সর্বশেষ স্বাক্ষরিত APK:** [AutoClicker-3.0.0.apk ডাউনলোড করুন](https://github.com/HasibApps/apk-10/releases/download/v3.0.0/AutoClicker-3.0.0.apk)
+**সর্বশেষ স্বাক্ষরিত APK:** [AutoClicker-3.0.1.apk ডাউনলোড করুন](https://github.com/HasibApps/apk-10/releases/download/v3.0.1/AutoClicker-3.0.1.apk)
 **সব রিলিজ দেখুন:** [GitHub Releases](https://github.com/HasibApps/apk-10/releases)
 
 > রিলিজ তৈরি হওয়ার পর উপরের ডাউনলোড লিংকটি কাজ করবে। APK ইনস্টল করতে Android-এ “Install unknown apps” অনুমতি দিতে হতে পারে।
@@ -17,7 +17,7 @@ Android-এর জন্য floating auto-clicker, যা আপনার নি
 নিচের লিংকটি নির্বাচন করে কপি করুন:
 
 ```text
-https://github.com/HasibApps/apk-10/releases/download/v3.0.0/AutoClicker-3.0.0.apk
+https://github.com/HasibApps/apk-10/releases/download/v3.0.1/AutoClicker-3.0.1.apk
 ```
 
 > GitHub-এর README ভিউ নিরাপত্তার কারণে JavaScript/`onclick` চালায় না; তাই এখানে কার্যকর clipboard-copy বাটন এমবেড করা সম্ভব নয়। উপরের লিংকটি ট্যাপ/নির্বাচন করে কপি করুন।

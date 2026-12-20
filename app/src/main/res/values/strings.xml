@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">AutoClicker</string>
+    <string name="app_subtitle">Instant Gesture Engine &amp; Floating Controller</string>
+    <string name="accessibility_service_name">AutoClicker Screen Tap Engine</string>
+    <string name="accessibility_service_description">Monitors on-screen content to detect and automatically click target buttons such as \'Copy Link\' with ultra-fast synthetic gestures.</string>
+
+    <!-- Permission Labels -->
+    <string name="perm_overlay_title">Overlay Window (Draw Over Apps)</string>
+    <string name="perm_overlay_desc">Allows the floating control widget to hover on top of any application.</string>
+    <string name="perm_accessibility_title">Accessibility Service</string>
+    <string name="perm_accessibility_desc">Enables detection of target UI elements and automated gesture execution.</string>
+
+    <string name="status_granted">Active</string>
+    <string name="status_action_required">Setup Required</string>
+    <string name="btn_grant_overlay">Grant Overlay Permission</string>
+    <string name="btn_enable_accessibility">Enable Accessibility Service</string>
+
+    <!-- Widget Controls -->
+    <string name="section_widget_title">Floating Controller</string>
+    <string name="btn_launch_widget">Launch Floating Widget</string>
+    <string name="btn_stop_widget">Dismiss Floating Widget</string>
+
+    <!-- Test Playground -->
+    <string name="section_test_title">Live Test Simulator</string>
+    <string name="section_test_desc">Toggle the target button below. When the engine is running, it will instantly detect and auto-click it.</string>
+    <string name="btn_test_target">Copy Link</string>
+    <string name="test_click_counter">Auto-clicks on test button: %d</string>
+
+    <!-- Settings -->
+    <string name="section_settings_title">Engine Configuration</string>
+    <string name="label_target_keyword">Target Button Text</string>
+    <string name="label_speed">Click Interval (ms)</string>
+    <string name="hint_target">e.g. Copy Link</string>
+    <string name="btn_save_config">Apply Settings</string>
+
+    <!-- Floating Reset Icon -->
+    <string name="cd_reset_counter">Reset Icon</string>
+
+    <!-- App Reset & Force Stop -->
+    <string name="section_danger_title">Reset &amp; Force Stop</string>
+    <string name="section_danger_desc">Erase all saved settings, counters, cache, and immediately force-stop the application.</string>
+    <string name="btn_clear_force_stop">Clear All Data &amp; Force Stop</string>
+</resources>

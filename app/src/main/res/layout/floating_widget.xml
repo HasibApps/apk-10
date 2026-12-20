@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/floating_root"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_floating_widget"
+    android:elevation="12dp">
+
+    <!-- Row 1: original controls -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Drag Handle / Grab Area -->
+        <LinearLayout
+            android:id="@+id/layout_drag_handle"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp"
+            android:paddingEnd="8dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_drag_handle"
+                android:contentDescription="Drag Handle" />
+
+            <!-- Status Dot & Label -->
+            <View
+                android:id="@+id/view_status_dot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/bg_status_dot_inactive" />
+
+            <TextView
+                android:id="@+id/tv_floating_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="IDLE"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Play Button -->
+        <ImageButton
+            android:id="@+id/btn_floating_play"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_button_play"
+            android:src="@drawable/ic_play"
+            android:contentDescription="Play Auto Clicker"
+            android:padding="8dp" />
+
+        <!-- Stop Button -->
+        <ImageButton
+            android:id="@+id/btn_floating_stop"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_button_stop"
+            android:src="@drawable/ic_stop"
+            android:contentDescription="Stop Auto Clicker"
+            android:padding="8dp" />
+
+        <!-- Click Counter Badge -->
+        <TextView
+            android:id="@+id/tv_floating_counter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_edit_text"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="4dp"
+            android:text="0"
+            android:textColor="@color/accent_cyan"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- Reset Counter Icon Button -->
+        <ImageButton
+            android:id="@+id/btn_floating_reset"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_button_reset"
+            android:src="@drawable/ic_reset"
+            android:contentDescription="@string/cd_reset_counter"
+            android:padding="6dp" />
+
+        <!-- Close Button -->
+        <ImageButton
+            android:id="@+id/btn_floating_close"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="2dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_close"
+            android:contentDescription="Close Widget"
+            android:padding="4dp" />
+    </LinearLayout>
+
+    <!-- Row 2: Note button + Google Drive / YouTube link counters -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical|start"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <!-- Note Button -->
+        <ImageButton
+            android:id="@+id/btn_floating_note"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_button_note"
+            android:src="@drawable/ic_note"
+            android:contentDescription="Open Note Page"
+            android:padding="8dp" />
+
+        <!-- Google Drive links counter -->
+        <TextView
+            android:id="@+id/tv_floating_drive_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_edit_text"
+            android:paddingStart="10dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="6dp"
+            android:text="G:0"
+            android:textColor="@color/accent_emerald"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <!-- YouTube links counter -->
+        <TextView
+            android:id="@+id/tv_floating_youtube_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_edit_text"
+            android:paddingStart="10dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="6dp"
+            android:text="Y:0"
+            android:textColor="@color/accent_rose"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

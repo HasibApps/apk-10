@@ -1,0 +1,79 @@
+name: Build signed APK
+
+on:
+  push:
+    branches: ['arena/df2d08dc-apk-10']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signed-apk-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Prepare signing certificate
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          set -eu
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ] && [ -n "$SIGNING_PASSWORD" ]; then
+            echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+            echo "STORE_PASSWORD=$SIGNING_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$SIGNING_PASSWORD" >> "$GITHUB_ENV"
+            echo "SIGNING_KIND=repository secret" >> "$GITHUB_ENV"
+          elif [ -z "$SIGNING_KEYSTORE_BASE64" ] && [ -z "$SIGNING_PASSWORD" ]; then
+            # One-off key; this release cannot be updated in place by subsequent builds.
+            PASSWORD="$(openssl rand -hex 24)"
+            echo "::add-mask::$PASSWORD"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/upload.jks" -storepass "$PASSWORD" -keypass "$PASSWORD" -alias upload -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=AutoClicker, O=AutoClicker, C=US'
+            echo "STORE_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+            echo "SIGNING_KIND=one-off key (future builds require reinstall)" >> "$GITHUB_ENV"
+          else
+            echo 'Both signing secrets must be set together.' >&2; exit 1
+          fi
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      - name: Build signed release APK
+        run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon --stacktrace
+      - name: Verify APK signature
+        run: |
+          set -eu
+          APK=app/build/outputs/apk/release/app-release.apk
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+          cp "$APK" AutoClicker-v2.0.apk
+          sha256sum AutoClicker-v2.0.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoClicker-v2.0-signed
+          path: |
+            AutoClicker-v2.0.apk
+            SHA256SUMS.txt
+          if-no-files-found: error
+      - name: Publish release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if gh release view v2.0 >/dev/null 2>&1; then
+            echo 'Release v2.0 already exists; refusing to replace its signed APK.'
+          else
+            printf 'Signed APK built from commit %s. Signing: %s.\n\nSHA-256: `%s`\n' "$GITHUB_SHA" "$SIGNING_KIND" "$(cut -d' ' -f1 SHA256SUMS.txt)" > release-notes.txt
+            gh release create v2.0 --target "$GITHUB_SHA" --title 'AutoClicker v2.0' --notes-file release-notes.txt AutoClicker-v2.0.apk SHA256SUMS.txt
+          fi
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"

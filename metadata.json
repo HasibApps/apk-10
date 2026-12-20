@@ -1,0 +1,6 @@
+{
+  "name": "AutoClicker",
+  "description": "High-speed auto-clicker with floating overlay widget and Accessibility Service gesture engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
